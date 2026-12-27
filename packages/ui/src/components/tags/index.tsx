@@ -1,4 +1,6 @@
-import React from "react";
+"use client";
+
+import type * as React from "react";
 import { Slot } from "@radix-ui/react-slot";
 import clsx from "clsx";
 
@@ -6,7 +8,7 @@ import styles from "./tags.module.css";
 
 // ----------- Tags ----------- //
 
-interface TagsProps extends React.HTMLAttributes<HTMLDivElement> {
+interface TagsProps extends React.ComponentPropsWithRef<"div"> {
   asChild?: boolean;
   size?: "sm" | "md";
 }
@@ -35,7 +37,7 @@ function Tags({
 }
 
 // ----------- Tag ----------- //
-interface TagProps extends React.HTMLAttributes<HTMLSpanElement> {
+interface TagProps extends React.ComponentPropsWithRef<"span"> {
   asChild?: boolean;
   size?: "sm" | "md";
 }
@@ -63,4 +65,5 @@ function Tag({
   );
 }
 
+export type { TagProps, TagsProps };
 export { Tag, Tags };

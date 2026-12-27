@@ -1,11 +1,11 @@
-import React from "react";
+import type * as React from "react";
 import clsx from "clsx";
 
 import styles from "./post-detail.module.css";
-import { Slot } from "@radix-ui/react-slot";
+
 
 // ----------- h1 ----------- //
-interface PostDetailH1Props extends React.HTMLAttributes<HTMLHeadingElement> {}
+interface PostDetailH1Props extends React.ComponentPropsWithRef<"h1"> {}
 
 function PostDetailH1({ className, ...props }: PostDetailH1Props) {
   return <h1 className={clsx(styles.h1, className)} {...props} />;
@@ -13,7 +13,7 @@ function PostDetailH1({ className, ...props }: PostDetailH1Props) {
 
 // ----------- h2 ----------- //
 
-interface PostDetailH2Props extends React.HTMLAttributes<HTMLHeadingElement> {}
+interface PostDetailH2Props extends React.ComponentPropsWithRef<"h1"> {}
 
 function PostDetailH2({ className, ...props }: PostDetailH2Props) {
   return <h2 className={clsx(styles.h2, className)} {...props} />;
@@ -21,7 +21,7 @@ function PostDetailH2({ className, ...props }: PostDetailH2Props) {
 
 // ----------- h3 ----------- //
 
-interface PostDetailH3Props extends React.HTMLAttributes<HTMLHeadingElement> {}
+interface PostDetailH3Props extends React.ComponentPropsWithRef<"h1"> {}
 
 function PostDetailH3({ className, ...props }: PostDetailH3Props) {
   return <h3 className={clsx(styles.h3, className)} {...props} />;
@@ -29,7 +29,7 @@ function PostDetailH3({ className, ...props }: PostDetailH3Props) {
 
 // ----------- h4 ----------- //
 
-interface PostDetailH4Props extends React.HTMLAttributes<HTMLHeadingElement> {}
+interface PostDetailH4Props extends React.ComponentPropsWithRef<"h1"> {}
 
 function PostDetailH4({ className, ...props }: PostDetailH4Props) {
   return <h4 className={clsx(styles.h4, className)} {...props} />;
@@ -37,7 +37,7 @@ function PostDetailH4({ className, ...props }: PostDetailH4Props) {
 
 // ----------- h5 ----------- //
 
-interface PostDetailH5Props extends React.HTMLAttributes<HTMLHeadingElement> {}
+interface PostDetailH5Props extends React.ComponentPropsWithRef<"h1"> {}
 
 function PostDetailH5({ className, ...props }: PostDetailH5Props) {
   return <h5 className={clsx(styles.h5, className)} {...props} />;
@@ -45,7 +45,7 @@ function PostDetailH5({ className, ...props }: PostDetailH5Props) {
 
 // ----------- h6 ----------- //
 
-interface PostDetailH6Props extends React.HTMLAttributes<HTMLHeadingElement> {}
+interface PostDetailH6Props extends React.ComponentPropsWithRef<"h1"> {}
 
 function PostDetailH6({ className, ...props }: PostDetailH6Props) {
   return <h6 className={clsx(styles.h6, className)} {...props} />;
@@ -53,14 +53,14 @@ function PostDetailH6({ className, ...props }: PostDetailH6Props) {
 
 // ----------- p ----------- //
 
-interface PostDetailPProps extends React.HTMLAttributes<HTMLParagraphElement> {}
+interface PostDetailPProps extends React.ComponentPropsWithRef<"p"> {}
 
 function PostDetailP({ className, ...props }: PostDetailPProps) {
   return <p className={clsx(styles.p, className)} {...props} />;
 }
 // ----------- ul ----------- //
 
-interface PostDetailUlProps extends React.HTMLAttributes<HTMLUListElement> {}
+interface PostDetailUlProps extends React.ComponentPropsWithRef<"ul"> {}
 
 function PostDetailUl({ className, ...props }: PostDetailUlProps) {
   return <ul className={clsx(styles.ul, className)} {...props} />;
@@ -68,7 +68,7 @@ function PostDetailUl({ className, ...props }: PostDetailUlProps) {
 
 // ----------- ol ----------- //
 
-interface PostDetailOlProps extends React.HTMLAttributes<HTMLOListElement> {}
+interface PostDetailOlProps extends React.ComponentPropsWithRef<"ol"> {}
 
 function PostDetailOl({ className, ...props }: PostDetailOlProps) {
   return <ol className={clsx(styles.ol, className)} {...props} />;
@@ -76,46 +76,15 @@ function PostDetailOl({ className, ...props }: PostDetailOlProps) {
 
 // ----------- li ----------- //
 
-interface PostDetailLiProps extends React.HTMLAttributes<HTMLLIElement> {}
+interface PostDetailLiProps extends React.ComponentPropsWithRef<"li"> {}
 
 function PostDetailLi({ className, ...props }: PostDetailLiProps) {
   return <li className={clsx(styles.li, className)} {...props} />;
 }
 
-// ----------- link ----------- //
-
-interface PostDetailLinkProps<T> extends React.AnchorHTMLAttributes<T> {
-  asChild?: boolean;
-}
-
-function PostDetailLink<T extends HTMLAnchorElement = HTMLAnchorElement>({
-  asChild,
-  className,
-  ...props
-}: PostDetailLinkProps<T>) {
-  const Comp = asChild ? Slot : "a";
-
-  return <Comp className={clsx(styles.link, className)} {...props} />;
-}
-
-// ----------- img ----------- //
-
-interface PostDetailImgProps<T> extends React.ImgHTMLAttributes<T> {
-  asChild?: boolean;
-}
-
-function PostDetailImg<T extends HTMLImageElement = HTMLImageElement>({
-  asChild,
-  className,
-  ...props
-}: PostDetailImgProps<T>) {
-  const Comp = asChild ? Slot : "img";
-  return <Comp className={clsx(styles.img, className)} {...props} />;
-}
-
 // ----------- figure ----------- //
 
-interface PostDetailFigureProps extends React.HTMLAttributes<HTMLElement> {}
+interface PostDetailFigureProps extends React.ComponentPropsWithRef<"figure"> {}
 
 function PostDetailFigure({ className, ...props }: PostDetailFigureProps) {
   return <figure className={clsx(styles.figure, className)} {...props} />;
@@ -123,7 +92,7 @@ function PostDetailFigure({ className, ...props }: PostDetailFigureProps) {
 
 // ----------- figcaption ----------- //
 
-interface PostDetailFigCaptionProps extends React.HTMLAttributes<HTMLElement> {}
+interface PostDetailFigCaptionProps extends React.ComponentPropsWithRef<"figcaption"> {}
 
 function PostDetailFigCaption({
   className,
@@ -134,7 +103,7 @@ function PostDetailFigCaption({
 
 // ----------- span ----------- //
 
-interface PostDetailSpanProps extends React.HTMLAttributes<HTMLSpanElement> {}
+interface PostDetailSpanProps extends React.ComponentPropsWithRef<"span"> {}
 
 function PostDetailSpan({ className, ...props }: PostDetailSpanProps) {
   return <span className={clsx(styles.span, className)} {...props} />;
@@ -151,8 +120,6 @@ export {
   type PostDetailUlProps,
   type PostDetailOlProps,
   type PostDetailLiProps,
-  type PostDetailLinkProps,
-  type PostDetailImgProps,
   type PostDetailFigureProps,
   type PostDetailFigCaptionProps,
   type PostDetailSpanProps,
@@ -166,9 +133,10 @@ export {
   PostDetailUl,
   PostDetailOl,
   PostDetailLi,
-  PostDetailLink,
-  PostDetailImg,
   PostDetailFigure,
   PostDetailFigCaption,
   PostDetailSpan,
 };
+
+export { PostDetailLink, PostDetailImg } from "./slotted.js";
+export type { PostDetailLinkProps, PostDetailImgProps } from "./slotted.js";

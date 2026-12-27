@@ -136,14 +136,14 @@
   font-size: var(--font-size-body);
   line-height: var(--line-height-body);
   font-weight: var(--font-weight-regular);
-  color: rgba(var(--blue500-rgb), 1);
+  color: var(--color-text-link, rgba(var(--blue700-rgb), 1));
   text-decoration: none;
   transition: color 0.2s ease;
 }
 
 .link:hover {
   text-decoration: underline;
-  color: rgba(var(--blue600-rgb), 1);
+  color: var(--color-text-link-hover, rgba(var(--blue800-rgb), 1));
 }
 
 .figure {
@@ -154,7 +154,7 @@
 .caption {
   font-size: var(--font-size-body-sm);
   line-height: var(--line-height-body-sm);
-  color: rgba(var(--grey500-rgb), 1);
+  color: var(--color-text-muted, rgba(var(--grey500-rgb), 1));
   font-weight: var(--font-weight-regular);
   text-align: center;
   margin-top: 20px;

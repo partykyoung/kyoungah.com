@@ -1,0 +1,79 @@
+@import "./color-palette.css";
+
+:root {
+  --color-primary: var(--color-primary-500);
+  --color-primary-hover: var(--color-primary-600);
+  --color-primary-active: var(--color-primary-700);
+  --color-primary-subtle: var(--color-primary-50);
+  --color-primary-border: var(--color-primary-200);
+
+  --color-bg-page: var(--color-white);
+  --color-bg-surface: var(--color-white);
+  --color-bg-subtle: var(--color-neutral-50);
+  --color-bg-muted: var(--color-neutral-100);
+  --color-text-primary: var(--color-neutral-900);
+  --color-text-secondary: var(--color-neutral-700);
+  --color-text-muted: var(--color-neutral-600);
+  --color-text-link: var(--color-primary-700);
+  --color-text-link-hover: var(--color-primary-800);
+  --color-border-default: var(--color-neutral-200);
+  --color-border-strong: var(--color-neutral-500);
+  --color-focus-ring: var(--color-primary-700);
+
+  /* The bright brand background uses dark text. */
+  --color-action-primary-bg: var(--color-primary-500);
+  --color-action-primary-text: var(--color-primary-950);
+  --color-action-primary-hover: var(--color-primary-400);
+  --color-action-primary-active: var(--color-primary-300);
+  --color-action-strong-bg: var(--color-primary-700);
+  --color-action-strong-text: var(--color-white);
+  --color-action-disabled-bg: var(--color-neutral-100);
+  --color-action-disabled-text: var(--color-neutral-500);
+
+  --color-info-bg: var(--color-primary-50);
+  --color-info-text: var(--color-primary-700);
+  --color-info-border: var(--color-primary-200);
+  --color-success-bg: var(--color-success-50);
+  --color-success-text: var(--color-success-700);
+  --color-success-border: var(--color-success-200);
+  --color-warning-bg: var(--color-warning-50);
+  --color-warning-text: var(--color-warning-800);
+  --color-warning-border: var(--color-warning-200);
+  --color-danger-bg: var(--color-danger-50);
+  --color-danger-text: var(--color-danger-700);
+  --color-danger-border: var(--color-danger-200);
+}
+
+/* Opt in with data-theme="dark" on the root element. */
+:root[data-theme="dark"] {
+  --color-primary-subtle: var(--color-primary-950);
+  --color-primary-border: var(--color-primary-800);
+  --color-bg-page: var(--color-neutral-950);
+  --color-bg-surface: var(--color-neutral-900);
+  --color-bg-subtle: var(--color-neutral-800);
+  --color-bg-muted: var(--color-neutral-700);
+  --color-text-primary: var(--color-neutral-50);
+  --color-text-secondary: var(--color-neutral-300);
+  --color-text-muted: var(--color-neutral-400);
+  --color-text-link: var(--color-primary-400);
+  --color-text-link-hover: var(--color-primary-300);
+  --color-border-default: var(--color-neutral-700);
+  --color-border-strong: var(--color-neutral-500);
+  --color-focus-ring: var(--color-primary-400);
+  --color-action-strong-bg: var(--color-primary-300);
+  --color-action-strong-text: var(--color-primary-950);
+  --color-action-disabled-bg: var(--color-neutral-800);
+  --color-action-disabled-text: var(--color-neutral-500);
+  --color-info-bg: var(--color-primary-950);
+  --color-info-text: var(--color-primary-300);
+  --color-info-border: var(--color-primary-800);
+  --color-success-bg: var(--color-success-950);
+  --color-success-text: var(--color-success-300);
+  --color-success-border: var(--color-success-800);
+  --color-warning-bg: var(--color-warning-950);
+  --color-warning-text: var(--color-warning-300);
+  --color-warning-border: var(--color-warning-800);
+  --color-danger-bg: var(--color-danger-950);
+  --color-danger-text: var(--color-danger-300);
+  --color-danger-border: var(--color-danger-800);
+}

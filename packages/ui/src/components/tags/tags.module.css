@@ -8,8 +8,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background-color: rgba(var(--grey50-rgb), 1);
-  color: rgba(var(--blue500-rgb), 1);
+  background-color: var(--color-info-bg, rgba(var(--grey50-rgb), 1));
+  color: var(--color-info-text, rgba(var(--blue700-rgb), 1));
   border-radius: 4px;
   font-weight: var(--font-weight-regular);
 }

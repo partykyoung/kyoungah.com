@@ -1,4 +1,4 @@
 declare module "*.module.css" {
-  const content: { [key: string]: string };
-  export = content;
+  const classes: Record<string, string>;
+  export default classes;
 }
