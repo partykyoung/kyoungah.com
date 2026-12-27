@@ -34,12 +34,12 @@
     "@kyoungah/eslint-config": "workspace:*",
     "@kyoungah/typescript-config": "workspace:*",
     "@types/node": "^20",
-    "@types/react": "^19.1.6",
+    "@types/react": "catalog:",
     "eslint": "^9.27.0",
     "tsup": "^8.5.0",
     "typescript": "^5.8.3"
   },
   "dependencies": {
-    "react": "^19.0.0"
+    "react": "catalog:"
   }
 }
