@@ -1,5 +1,4 @@
-import React, { useEffect, useState } from "react";
-import type { Post } from "../types/post";
+import { useEffect, useState } from "react";
 import { getPosts } from "../../api/get-posts";
 import { useQuery, useQueryClient } from "@kyoungah/query";
 

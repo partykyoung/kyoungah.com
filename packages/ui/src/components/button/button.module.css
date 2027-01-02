@@ -9,5 +9,8 @@
   background-color: transparent;
   border-radius: 4px;
   cursor: pointer;
+  font-size: var(--font-size-label);
+  line-height: var(--line-height-label);
+  letter-spacing: var(--letter-spacing-label);
   font-weight: var(--font-weight-medium);
 }

@@ -6,6 +6,8 @@
 .h6 {
   margin-top: 48px;
   margin-bottom: 20px;
+  letter-spacing: var(--letter-spacing-heading);
+  text-wrap: balance;
 }
 
 :is(.h1, .h2, .h3, .h4, .h5, .h6) + .h1,
@@ -43,7 +45,6 @@
 
 .h4 {
   font-size: var(--font-size-h4);
-  font-size: var(--font-size-h4);
   line-height: var(--line-height-h4);
   font-weight: var(--font-weight-bold);
   word-break: keep-all;
@@ -51,7 +52,6 @@
 }
 
 .h5 {
-  font-size: var(--font-size-h5);
   font-size: var(--font-size-h5);
   line-height: var(--line-height-h5);
   font-weight: var(--font-weight-bold);

@@ -1,4 +1,5 @@
-import { Noto_Sans_KR, Roboto, Fira_Code } from "next/font/google";
+import localFont from "next/font/local";
+import { Fira_Code } from "next/font/google";
 
 import "@kyoungah/ui/build/styles/global.css";
 import "@kyoungah/ui/build/styles/typography.css";
@@ -9,17 +10,11 @@ import { Header } from "../src/widgets/header/header.ui";
 import { Footer } from "../src/widgets/footer/footer.ui";
 import { QueryClientProvider } from "@/app/providers/query-client-provider";
 
-const notoSansKR = Noto_Sans_KR({
-  weight: ["300", "400", "500", "600", "700"],
-  subsets: ["latin"],
-  variable: "--font-noto-sans-kr",
-  display: "swap",
-});
-
-const roboto = Roboto({
-  weight: ["300", "400", "500", "600", "700", "800", "900"],
-  subsets: ["latin"],
-  variable: "--font-roboto",
+const pretendard = localFont({
+  src: "../public/fonts/pretendard-variable.woff2",
+  weight: "100 900",
+  style: "normal",
+  variable: "--font-pretendard",
   display: "swap",
 });
 
@@ -36,10 +31,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="ko"
-      className={`${roboto.variable} ${notoSansKR.variable} ${firaCode.variable}`}
-    >
+    <html lang="ko" className={`${pretendard.variable} ${firaCode.variable}`}>
       <body>
         <QueryClientProvider>
           <Header />

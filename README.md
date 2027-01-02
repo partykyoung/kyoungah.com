@@ -1,5 +1,10 @@
 # Turborepo starter
 
+## 프로젝트 문서
+
+- [공통 React UI 패키지의 설계와 사용법](packages/ui/README.md)
+- [에이전트 작업 안내](AGENTS.md)
+
 This is an official starter Turborepo.
 
 ## Using this example
