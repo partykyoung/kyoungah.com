@@ -27,7 +27,7 @@ const scriptConfig = {
   "gen:pages": {
     inputPath: DEFAULT_INPUT,
     outputPath: DEFAULT_OUTPUT,
-    perPage: 20,
+    perPage: 10,
   },
   "gen:tags": {
     inputPath: DEFAULT_INPUT,
@@ -36,7 +36,7 @@ const scriptConfig = {
   "gen:tag": {
     inputPath: DEFAULT_INPUT,
     outputPath: DEFAULT_OUTPUT,
-    perPage: 20,
+    perPage: 10,
   },
 };
 

@@ -1,6 +1,8 @@
 "use client";
 
 import dayjs from "dayjs";
+import Link from "next/link";
+import { getTagHref } from "@/routes/tags/model/tag";
 
 import { Tags, Tag } from "@kyoungah/ui/build/components/tags";
 
@@ -24,9 +26,11 @@ function MdxFrontMatter({ title, date, tags = [] }: Props) {
       <Tags asChild className={styles.tags}>
         <ul>
           {tags.map((tag) => (
-            <Tag key={tag} asChild className={styles.tag}>
-              <li>{tag}</li>
-            </Tag>
+            <li key={tag}>
+              <Tag asChild className={styles.tag}>
+                <Link href={getTagHref(tag)}>{tag}</Link>
+              </Tag>
+            </li>
           ))}
         </ul>
       </Tags>

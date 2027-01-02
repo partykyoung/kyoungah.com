@@ -13,23 +13,32 @@ function createTagJson(config: ScriptConfig["gen:tag"]): void {
     fs.mkdirSync(OUTPUT_DIRECTORY);
   }
 
-  const posts = fs.readdirSync(INPUT_DIRECTORY).map((post: string) => {
-    const file = fs.readFileSync(`${INPUT_DIRECTORY}/${post}`, {
-      encoding: "utf-8",
-    });
+  const posts = fs
+    .readdirSync(INPUT_DIRECTORY)
+    .map((post: string) => {
+      const file = fs.readFileSync(`${INPUT_DIRECTORY}/${post}`, {
+        encoding: "utf-8",
+      });
 
-    const { data: frontmatter, content } = matter(file);
-    const slug = post.replace(/\.md$/, "");
-    const excerpt = content.substring(0, 100); // Example logic for excerpt
+      const { data: frontmatter, content } = matter(file);
+      const slug = post.replace(/\.md$/, "");
+      const excerpt = content.substring(0, 100); // Example logic for excerpt
 
-    return {
-      slug,
-      excerpt,
-      title: frontmatter.title || "Untitled",
-      date: frontmatter.date || "Unknown",
-      tags: frontmatter.tags || [],
-    };
-  });
+      return {
+        slug,
+        excerpt,
+        title: frontmatter.title || "Untitled",
+        date: frontmatter.date || "Unknown",
+        tags: frontmatter.tags || [],
+        publish: frontmatter.publish === true,
+      };
+    })
+    .filter((post) => post.publish);
+
+  posts.sort(
+    (prev, next) =>
+      new Date(next.date).getTime() - new Date(prev.date).getTime(),
+  );
 
   const POSTS_PER_PAGE = config.perPage;
   const tagMap = new Map<

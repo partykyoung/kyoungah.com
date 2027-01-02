@@ -30,4 +30,11 @@ export const tags = style({
 
 export const tag = style({
   fontWeight: "var(--font-weight-light)",
+  selectors: {
+    "&:hover": { textDecoration: "underline" },
+    "&:focus-visible": {
+      outline: "2px solid var(--color-primary)",
+      outlineOffset: "4px",
+    },
+  },
 });

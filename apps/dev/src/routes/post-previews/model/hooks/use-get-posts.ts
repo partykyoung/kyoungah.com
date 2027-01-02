@@ -1,26 +1,16 @@
-import { useEffect, useState } from "react";
+import { useCallback } from "react";
 import { getPosts } from "../../api/get-posts";
-import { useQuery, useQueryClient } from "@kyoungah/query";
+import { useQuery } from "@kyoungah/query";
 
-function useGetPosts() {
-  const [page, setPage] = useState<number | null>(null);
-  const queryClient = useQueryClient();
-  const { data } = useQuery({
-    queryKey: ["posts", page],
-    queryFn: getPosts,
-    enabled: page !== null,
+function useGetPosts(page: number, tag?: string, enabled = true) {
+  const queryFn = useCallback(() => getPosts(page, tag), [page, tag]);
+  const { data, isLoading, isError } = useQuery({
+    queryKey: ["posts", tag ?? null, page],
+    queryFn,
+    enabled,
   });
 
-  useEffect(() => {
-    const postsCache = queryClient.getQueriesData({
-      type: "active",
-      queryKey: ["posts"],
-    });
-
-    setPage(postsCache.length > 0 ? postsCache.length : 1);
-  }, []);
-
-  return { posts: data?.posts ?? [] };
+  return { posts: data?.posts ?? [], isLoading, isError };
 }
 
 export { useGetPosts };
