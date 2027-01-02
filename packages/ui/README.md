@@ -88,12 +88,6 @@ import { PostPreviewThumbnail } from "@kyoungah/ui/build/components/post-preview
 />;
 ```
 
-DOM 속성 전달, 클래스·스타일 병합과 `asChild` 조합은 아래 회귀 테스트로 확인합니다.
-
-```sh
-pnpm --filter @kyoungah/ui test
-```
-
 ## 앱과 패키지의 역할
 
 | UI 패키지                                | 소비 앱                                         |
