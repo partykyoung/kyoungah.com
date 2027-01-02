@@ -1,7 +1,7 @@
 import fs from "fs";
 import matter from "gray-matter";
 import { compile } from "@mdx-js/mdx";
-import rehypeFigure from "rehype-figure";
+import { rehypeImageFigures } from "./rehype-image-figures";
 
 import { pluginCollapsibleSections } from "@expressive-code/plugin-collapsible-sections";
 import { pluginLineNumbers } from "@expressive-code/plugin-line-numbers";
@@ -12,6 +12,12 @@ const cwd = process.cwd();
 const rehypeExpressiveCodeOptions = {
   themes: ["one-light"],
   plugins: [pluginCollapsibleSections(), pluginLineNumbers()],
+  styleOverrides: {
+    codeFontFamily: "var(--font-family-mono)",
+    codeFontSize: "0.875rem",
+    codeLineHeight: "1.65",
+    codePaddingInline: "1rem",
+  },
 };
 
 async function getPostDetail(slug: string): Promise<{
@@ -31,7 +37,7 @@ async function getPostDetail(slug: string): Promise<{
     remarkPlugins: [],
     rehypePlugins: [
       [rehypeExpressiveCode, rehypeExpressiveCodeOptions],
-      rehypeFigure,
+      rehypeImageFigures,
     ],
   });
 

@@ -1,10 +1,12 @@
 import * as runtime from "react/jsx-runtime";
-import { ImageProps } from "next/image";
-import { LinkProps } from "next/link";
+import type { ImageProps } from "next/image";
 
 import * as PostDetailEmements from "../post-detail-elements";
 
 const sharedComponents = {
+  h1: (props: React.HTMLAttributes<HTMLHeadingElement>) => {
+    return <PostDetailEmements.H2 {...props} />;
+  },
   h2: (props: React.HTMLAttributes<HTMLHeadingElement>) => {
     return <PostDetailEmements.H2 {...props} />;
   },
@@ -32,10 +34,7 @@ const sharedComponents = {
   li: (props: React.HTMLAttributes<HTMLLIElement>) => {
     return <PostDetailEmements.Li {...props} />;
   },
-  a: (
-    props: LinkProps &
-      Pick<React.AnchorHTMLAttributes<HTMLAnchorElement>, "className">
-  ) => {
+  a: (props: React.AnchorHTMLAttributes<HTMLAnchorElement>) => {
     return <PostDetailEmements.Link {...props} />;
   },
   img: (props: ImageProps) => {

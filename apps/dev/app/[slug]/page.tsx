@@ -2,6 +2,7 @@ import fs from "fs";
 import { MDXContent } from "@/routes/post-detail";
 import { getPostDetail } from "@/routes/post-detail/api/get-post-detail";
 import { MdxFrontMatter } from "@/routes/post-detail/ui/mdx-frontmatter";
+import * as styles from "@/routes/post-detail/ui/post-detail.css";
 
 const cwd = process.cwd();
 
@@ -15,14 +16,18 @@ export default async function Page({
     const { frontmatter, code } = await getPostDetail(slug);
 
     return (
-      <>
-        <MdxFrontMatter
-          title={frontmatter.title as string}
-          date={frontmatter.date as string}
-          tags={frontmatter.tags as string[]}
-        />
-        <MDXContent code={code.value as string} />
-      </>
+      <main>
+        <article className={styles.article}>
+          <MdxFrontMatter
+            title={frontmatter.title as string}
+            date={frontmatter.date as string}
+            tags={frontmatter.tags as string[]}
+          />
+          <div className={styles.content}>
+            <MDXContent code={code.value as string} />
+          </div>
+        </article>
+      </main>
     );
   } catch (error) {
     return <div>Error</div>;

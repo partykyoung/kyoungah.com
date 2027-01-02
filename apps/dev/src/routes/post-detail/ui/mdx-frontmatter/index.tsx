@@ -3,7 +3,6 @@
 import dayjs from "dayjs";
 
 import { Tags, Tag } from "@kyoungah/ui/build/components/tags";
-import { PostDetailSpan } from "@kyoungah/ui/build/components/post-detail";
 
 import { H1 } from "../post-detail-elements";
 
@@ -15,13 +14,13 @@ type Props = {
   tags: string[];
 };
 
-function MdxFrontMatter({ title, date, tags }: Props) {
+function MdxFrontMatter({ title, date, tags = [] }: Props) {
   return (
-    <div className={styles.root}>
+    <header className={styles.root}>
       <H1 className={styles.title}>{title}</H1>
-      <PostDetailSpan className={styles.date}>
+      <time dateTime={dayjs(date).format("YYYY-MM-DD")} className={styles.date}>
         {dayjs(date).format("YYYY.MM.DD")}
-      </PostDetailSpan>
+      </time>
       <Tags asChild className={styles.tags}>
         <ul>
           {tags.map((tag) => (
@@ -31,7 +30,7 @@ function MdxFrontMatter({ title, date, tags }: Props) {
           ))}
         </ul>
       </Tags>
-    </div>
+    </header>
   );
 }
 

@@ -13,11 +13,14 @@ export const root = style({
 });
 
 export const title = style({
+  marginTop: 0,
   marginBottom: "1.5rem",
+  overflowWrap: "anywhere",
 });
 
 export const date = style({
-  fontWeight: "var(--font-weight-light)",
+  fontSize: "var(--font-size-body-sm)",
+  color: "var(--color-text-muted)",
 });
 
 export const tags = style({

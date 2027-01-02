@@ -1,8 +1,8 @@
 "use client";
 
 import React from "react";
-import { ImageProps } from "next/image";
-import NextLink, { LinkProps } from "next/link";
+import type { ImageProps } from "next/image";
+import NextLink from "next/link";
 import clsx from "clsx";
 import * as PostDetail from "@kyoungah/ui/build/components/post-detail";
 import { ClientImage } from "./client-image";
@@ -50,20 +50,26 @@ function Li(props: PostDetail.PostDetailLiProps) {
 }
 
 function Link({
+  href,
   className,
   ...props
-}: LinkProps &
-  Pick<React.AnchorHTMLAttributes<HTMLAnchorElement>, "className">) {
+}: React.AnchorHTMLAttributes<HTMLAnchorElement>) {
+  if (!href || /^(?:[a-z][a-z\d+.-]*:|\/\/|#)/i.test(href)) {
+    return (
+      <PostDetail.PostDetailLink href={href} className={className} {...props} />
+    );
+  }
+
   return (
-    <PostDetail.PostDetailLink asChild className={clsx(className)}>
-      <NextLink {...props} />
+    <PostDetail.PostDetailLink asChild className={className}>
+      <NextLink href={href} {...props} />
     </PostDetail.PostDetailLink>
   );
 }
 
 function Img({ className, ...props }: Omit<ImageProps, "fill">) {
   return (
-    <PostDetail.PostDetailImg asChild className={clsx(className)}>
+    <PostDetail.PostDetailImg asChild className={className}>
       <ClientImage {...props} />
     </PostDetail.PostDetailImg>
   );

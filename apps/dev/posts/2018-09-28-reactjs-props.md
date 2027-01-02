@@ -98,7 +98,7 @@ export default class Parent extends Component {
 }
 ```
 
-![필수 props를 제외해 보았다.](/frontend/reactjs-props-4.png)
+![필수 props를 제외해 보았다.](/images/posts/reactjs-props-4.png)
 필수 props가 빠졌을 때도 렌더링은 되나 개발자 도구에 오류 메시지가 출력된다.
 
 ### defaultProps
