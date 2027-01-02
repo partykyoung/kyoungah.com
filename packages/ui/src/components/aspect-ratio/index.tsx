@@ -16,14 +16,17 @@ function AspectRatio({
 
   return (
     <Comp
+      className={className}
       style={{
         position: "relative",
         width: "100%",
         paddingBottom: `${ratio}%`,
+        ...style,
       }}
       {...props}
     />
   );
 }
 
+export type { AspectRatioProps };
 export { AspectRatio };

@@ -25,7 +25,7 @@ function Tags({
       className={clsx(
         styles.tags,
         size === "sm" ? styles["tags-sm"] : styles["tags-md"],
-        className
+        className,
       )}
       {...props}
     >
@@ -54,7 +54,7 @@ function Tag({
       className={clsx(
         styles.tag,
         size === "sm" ? styles["tag-sm"] : styles["tag-md"],
-        className
+        className,
       )}
       {...props}
     >
@@ -63,4 +63,5 @@ function Tag({
   );
 }
 
+export type { TagProps, TagsProps };
 export { Tag, Tags };

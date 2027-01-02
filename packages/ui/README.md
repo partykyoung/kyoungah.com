@@ -59,6 +59,41 @@ export function SaveButton() {
 }
 ```
 
+## 컴포넌트 확장 규칙
+
+컴포넌트는 기본 클래스와 `className`을 함께 적용하고 `style`, `id`, `aria-*`, `data-*`,
+DOM 이벤트와 해당 요소의 기본 속성을 전달합니다. `AspectRatio`와 `CircularLoader`는
+내부 기본 인라인 스타일에 사용자 `style`을 마지막으로 병합하므로 같은 속성은 사용자 값이 우선합니다.
+
+`asChild`를 지원하는 컴포넌트는 추가 요소 없이 하나의 자식에 속성을 합칩니다.
+이때 클래스는 합쳐지고, 동일한 인라인 스타일은 자식 값이 우선합니다.
+
+썸네일은 이미지와 이를 감싸는 영역을 각각 조정할 수 있습니다.
+일반 이미지 props는 `img`에, `wrapperProps`는 `AspectRatio` 영역에 적용합니다.
+기존 `ratio` API는 높이/너비의 백분율이며, `56.25`는 16:9 영역을 뜻합니다.
+
+```tsx
+import { PostPreviewThumbnail } from "@kyoungah/ui/build/components/post-preview";
+
+<PostPreviewThumbnail
+  src="/thumbnail.png"
+  alt="글 썸네일"
+  className="thumbnail-image"
+  style={{ objectFit: "cover" }}
+  wrapperProps={{
+    ratio: 56.25,
+    className: "thumbnail-frame",
+    style: { borderRadius: 8, overflow: "hidden" },
+  }}
+/>;
+```
+
+DOM 속성 전달, 클래스·스타일 병합과 `asChild` 조합은 아래 회귀 테스트로 확인합니다.
+
+```sh
+pnpm --filter @kyoungah/ui test
+```
+
 ## 앱과 패키지의 역할
 
 | UI 패키지                                | 소비 앱                                         |
@@ -76,7 +111,6 @@ Pretendard는 기본 권장 글꼴입니다. `next/font`나 특정 CDN을 UI 패
 위 원칙은 앞으로의 변경 기준입니다. 모든 조합에서의 호환성을 검증했다는 뜻은 아닙니다.
 
 - 현재 컴포넌트 CSS는 Rollup 빌드에서 JavaScript에 포함되어 런타임에 삽입됩니다. SSR·SSG의 초기 스타일 표시와 CSS 우선순위는 프레임워크별로 확인해야 합니다.
-- `className`·`style` 전달은 공통 API 원칙이며, 기존 컴포넌트 전체가 이를 일관되게 지키는지는 추가 점검이 필요합니다. 현재 `AspectRatio`는 두 속성을 받아도 렌더링에 반영하지 않습니다.
 - Next.js의 Server/Client Component 경계와 Astro의 React hydration 방식은 실제 통합 시 확인합니다. 모든 컴포넌트를 일괄적으로 Client Component로 만들지 않습니다.
 
 ## 관련 문서
