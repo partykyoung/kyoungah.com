@@ -13,7 +13,8 @@
     "gen:tags": "script gen:tags",
     "gen:pages": "script gen:pages",
     "gen:build": "pnpm gen:tag && pnpm gen:tags && pnpm gen:pages",
-    "release": "pnpm gen:build && pnpm build && gh-pages -d out -b main -r https://github.com/partykyoung/dev-blog --nojekyll"
+    "deploy": "wrangler deploy",
+    "release": "pnpm gen:build && pnpm build && pnpm run deploy"
   },
   "dependencies": {
     "@expressive-code/plugin-collapsible-sections": "^0.40.2",
@@ -48,6 +49,7 @@
     "eslint": "^9",
     "eslint-config-next": "15.2.0-canary.70",
     "gh-pages": "^6.3.0",
-    "typescript": "^5"
+    "typescript": "^5",
+    "wrangler": "^4.177.0"
   }
 }

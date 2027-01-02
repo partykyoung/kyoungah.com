@@ -55,6 +55,7 @@ function createTagJson(config: ScriptConfig["gen:tag"]): void {
     });
   });
 
+  const generatedFiles = new Set<string>();
   tagMap.forEach((posts, tag) => {
     const numPages = Math.ceil(posts.length / POSTS_PER_PAGE);
 
@@ -77,10 +78,22 @@ function createTagJson(config: ScriptConfig["gen:tag"]): void {
         })),
       };
 
-      const filePath = `${OUTPUT_DIRECTORY}/${tag.toLowerCase()}-${i + 1}.json`;
+      const fileName = `${tag.toLowerCase()}-${i + 1}.json`;
+      generatedFiles.add(fileName);
+      const filePath = path.join(OUTPUT_DIRECTORY, fileName);
       fs.writeFileSync(filePath, JSON.stringify(pageData, null, 2));
     }
   });
+
+  for (const file of fs.readdirSync(OUTPUT_DIRECTORY)) {
+    if (
+      /^.+-\d+\.json$/.test(file) &&
+      !file.startsWith("page-") &&
+      !generatedFiles.has(file)
+    ) {
+      fs.unlinkSync(path.join(OUTPUT_DIRECTORY, file));
+    }
+  }
 }
 
 export { createTagJson };

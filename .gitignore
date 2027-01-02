@@ -21,6 +21,10 @@ coverage
 # Vercel
 .vercel
 
+# Cloudflare
+.wrangler/
+.dev.vars*
+
 # Build Outputs
 .next/
 out/

@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 개발 블로그
 
-## Getting Started
+Markdown 글을 Next.js 정적 HTML로 빌드하고 Cloudflare Workers의 정적 자산으로 배포합니다.
+DB나 Next.js 실행 서버는 사용하지 않습니다. `next/image`는 정적 배포를 위해 `unoptimized` 설정을 사용합니다.
 
-First, run the development server:
+## 개발
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+저장소 루트에서 실행합니다. 배포 도구인 Wrangler는 Node.js 22.19 이상을 요구합니다.
+
+```sh
+pnpm install
+pnpm --filter @kyoungah/ui build
+pnpm --filter @kyoungah/query build
+pnpm --filter @kyoungah/script build
+pnpm --filter kyoungah-dev-blog dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 글 목록과 태그
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- 목록은 10개씩 표시하며, 다음 페이지 주소는 `/?page=2`입니다.
+- 태그별 목록은 `/tags/react`, `/tags/후기` 같은 주소로 생성합니다.
+- 목록과 태그 JSON은 `gen:build`로 갱신합니다.
+- `publish: true`인 글만 정적 상세 페이지와 목록에 포함합니다.
+- 태그 JSON을 다시 만들 때 더 이상 공개하지 않는 태그의 기존 JSON 파일도 제거합니다.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Cloudflare 배포
 
-## Learn More
+`wrangler.jsonc`의 `assets.directory`가 Next.js 빌드 결과인 `out`을 가리킵니다.
+컴포넌트나 UI 패키지에는 Cloudflare 전용 코드를 추가하지 않습니다.
+정의되지 않은 주소는 빌드된 `404.html`을 사용합니다.
 
-To learn more about Next.js, take a look at the following resources:
+Cloudflare 계정으로 Wrangler 로그인 후 실행합니다.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```sh
+pnpm --filter kyoungah-dev-blog gen:build
+pnpm --filter kyoungah-dev-blog build
+pnpm --filter kyoungah-dev-blog run deploy
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+같은 과정을 한 번에 실행하려면 다음 명령을 사용합니다.
 
-## Deploy on Vercel
+```sh
+pnpm --filter kyoungah-dev-blog release
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+빌드 결과만 먼저 확인하려면 `pnpm --filter kyoungah-dev-blog exec wrangler deploy --dry-run`을 사용합니다.
+커스텀 도메인은 Cloudflare에서 별도로 연결하며, `public/CNAME`은 기존 GitHub Pages 설정입니다.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+참고: [Cloudflare 정적 사이트 배포 안내](https://developers.cloudflare.com/workers/static-assets/routing/static-site-generation/).

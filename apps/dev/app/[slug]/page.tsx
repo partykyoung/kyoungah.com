@@ -1,4 +1,5 @@
 import fs from "fs";
+import matter from "gray-matter";
 import { MDXContent } from "@/routes/post-detail";
 import { getPostDetail } from "@/routes/post-detail/api/get-post-detail";
 import { MdxFrontMatter } from "@/routes/post-detail/ui/mdx-frontmatter";
@@ -41,6 +42,12 @@ export function generateStaticParams() {
     .readdirSync(POSTS_DERECTORY, {
       encoding: "utf-8",
     })
+    .filter((post) => post.endsWith(".md"))
+    .filter(
+      (post) =>
+        matter(fs.readFileSync(`${POSTS_DERECTORY}/${post}`, "utf8")).data
+          .publish === true,
+    )
     .map((post) => ({ slug: post.replace(".md", "") }));
 
   return posts;
